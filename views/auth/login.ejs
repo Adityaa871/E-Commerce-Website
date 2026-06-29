@@ -1,0 +1,25 @@
+<% layout('layouts/boilerplate') %>
+
+
+<body>
+    <div class="row">
+        <div class="col-md-6 mx-auto mt-5">
+            <%- include('../partials/flash') %>
+            <h1 class="display-6">Login krlo</h1>
+            <form action="/login" method="POST">
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username:</label>
+                    <input type="text" class="form-control" name="username" id="username" placeholder="Username">
+                </div >
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password:</label>
+                    <input type="password" class="form-control" name="password" id="password" placeholder="Password">
+                </div>
+                <button type="submit" class="btn btn-sm btn-success">LOGIN</button>
+                <p>If you dont have an account you can sign up here <a href="/register">Signup</a></p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
