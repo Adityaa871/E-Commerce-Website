@@ -30,7 +30,12 @@ mongoose.connect('mongodb://localhost:27017/ecom')
 let configSession = {
   secret: 'keyboard cat',
   resave: false,
-  saveUninitialized: true
+  saveUninitialized: true,
+  cookie:{
+    httpOnly: true,
+    expires: Date.now() +24*7* 60*60*100,
+    maxAge: 24*7* 60*60*100
+  }
 };
 
 
@@ -56,6 +61,7 @@ passport.deserializeUser(User.deserializeUser());
 app.use(flash());
 
 app.use((req, res, next) => {
+    res.locals.currentUser = req.user;
     res.locals.success = req.flash("success"); // local variable use hora 
     res.locals.error = req.flash("error"); // local variable use hora 
     next();

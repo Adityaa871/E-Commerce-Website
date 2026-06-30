@@ -1,0 +1,5 @@
+# Netscape HTTP Cookie File
+# https://curl.se/docs/http-cookies.html
+
+
+#HttpOnly_localhost	FALSE	/	FALSE	0	connect.sid	s%3A-AAnpOwVWI2LiUCVJ3f-A2TQnQuNmnqM.LRyWAhGR3WFp6pAk4cfaDwMpuNNz1ZDISg0hwh%2Brqbc

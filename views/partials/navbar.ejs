@@ -15,12 +15,16 @@
         
       </ul>
       <div class="d-flex" role="search">
+        <% if(!currentUser){ %>
         <a href="/login" class="nav-link mx-2">Login</a>
+        <% }else{ %>
+          <p class="mx-3"><%=currentUser.username%></p>
         <a href="" class="nav-link mx-2">
           <i class="fa-solid fa-cart-shopping"></i>
           <sup> <span class="badge bg-danger">2</span></sup>
         </a>
-        <a href="/login" class="nav-link mx-3">Logout</a>
+        <a href="/logout" class="nav-link mx-3">Logout</a>
+        <% } %>
       </div>
     </div>
   </div>

@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const Review = require('./Review');
 
 const productSchema = new mongoose.Schema({
     name: {
@@ -33,7 +34,7 @@ const productSchema = new mongoose.Schema({
 // middleware jo BTS mongoDB operations karwwane par use hota h ans iske andar pre And post middleware hote hai which are basically used iver the schema and befoer the model is js class 
 
 productSchema.post('findOneAndDelete', async function(product){
-    if(productSchema.reviews.length > 0){
+    if(product.reviews && product.reviews.length > 0){
         await Review.deleteMany({_id:{$in:product.reviews}})
     }
 })

@@ -2,9 +2,9 @@ const express = require('express');
 const Product = require('../models/Product')
 const router = express.Router(); // mini instance
 const Review = require('../models/Review');
-const {validateProduct} = require('../middleware');
+const {isLoggedIn, validateProduct} = require('../middleware');
 
-router.get('/products',  async(req,res) =>{
+router.get('/products', isLoggedIn, async(req,res) =>{
     try{
     const products = await Product.find();
     res.render('products/index', {products}); 
@@ -14,13 +14,13 @@ router.get('/products',  async(req,res) =>{
 });
 
 // to show the form for new product
-router.get('/product/new', (req,res) =>{
+router.get('/product/new',isLoggedIn, (req,res) =>{
     res.render('products/new');
 })
 
 // to add a new product
 
-router.post('/products', validateProduct, async(req,res)=>{
+router.post('/products', validateProduct,isLoggedIn, async(req,res)=>{
     let {name, img, price, desc} = req.body;
     await Product.create({name, img, price, desc});  // database operation
     req.flash('success', 'Product added successfully');
@@ -28,14 +28,14 @@ router.post('/products', validateProduct, async(req,res)=>{
 });
 
 // to get a particular product
-router.get('/products/:id', async(req,res)=>{
+router.get('/products/:id',isLoggedIn, async(req,res)=>{
     let {id} = req.params;
     const foundProduct = await Product.findById(id).populate('reviews');
     res.render('products/show', {foundProduct});
 });
 
 // form to edit the product 
-router.get('/products/:id/edit', async(req,res)=>{
+router.get('/products/:id/edit',isLoggedIn, async(req,res)=>{
     let {id} = req.params;
     const foundProduct = await Product.findById(id);
     res.render('products/edit', {foundProduct});
@@ -43,7 +43,7 @@ router.get('/products/:id/edit', async(req,res)=>{
 
 // to actually edit the data in db
 
-router.patch('/products/:id', validateProduct, async(req,res)=>{
+router.patch('/products/:id', validateProduct,isLoggedIn, async(req,res)=>{
     try{
      let {id} = req.params;
      let {name, img, price, desc} = req.body;
@@ -55,7 +55,7 @@ router.patch('/products/:id', validateProduct, async(req,res)=>{
     }
 });
 
-router.delete('/products/:id', async(req, res)=>{
+router.delete('/products/:id',isLoggedIn, async(req, res)=>{
     let {id} = req.params;
     const product = await Product.findById(id);
     for(let id of product.reviews){
