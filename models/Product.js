@@ -28,7 +28,11 @@ const productSchema = new mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Review'
         }
-    ]
+    ],
+    author:{
+         type: mongoose.Schema.Types.ObjectId,
+            ref: 'User'
+    }
 });
 
 // middleware jo BTS mongoDB operations karwwane par use hota h ans iske andar pre And post middleware hote hai which are basically used iver the schema and befoer the model is js class 

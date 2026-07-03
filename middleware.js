@@ -1,3 +1,4 @@
+const Product = require('./models/Product');
 const {productSchema, reviewSchema} = require('./schema');
 
 const validateProduct = (req,res,next) =>{
@@ -31,5 +32,26 @@ const isLoggedIn = (req,res,next)=>{
     next();
 }
 
+const isSeller = (req,res,next)=>{
+    if(!req.user.role){
+        req.flash('error', 'You are not authorised');
+        return res.redirect('/products');
+    }else if(req.user.role != 'seller'){
+        req.flash('error', 'You are not authorised');
+        return res.redirect('/products');
+    }
+    next();
+}
 
-module.exports = {isLoggedIn, validateProduct, validateReview};
+const isProductAuthor = async (req,res,next)=>{
+    let {id} = req.params; // product id 
+    let product = await Product.findById(id);
+    if (!product.author.equals(req.user._id)){
+         req.flash('error', 'You are not authorised user to do that.');
+        return res.redirect('/products');
+    }
+    next();
+}
+
+
+module.exports = {isProductAuthor, isSeller, isLoggedIn, validateProduct, validateReview};

@@ -2,77 +2,212 @@
 <%- include('../partials/navbar') %>
 <%- include('../partials/flash') %>
 
-        <body>
+<div class="container py-5">
 
-            <div class="row">
-                <div class="col-lg-6 mt-3">
-                  
-                    <div class="card shadow mx-auto" style="width: 18rem;">
-                        <img src="<%=foundProduct.img%>" class="card-img-top" alt="nhi h image bhai">
-                        <div class="card-body">
-                            <h3 class="card-title">
-                                <%=foundProduct.name%>
-                            </h3>
-                            <h5 class="card-title">
-                                <%=foundProduct.price%>
-                            </h5>
-                            <p class="card-text">
-                                <%=foundProduct.desc%>
-                            </p>
-                            <!-- <a href="/products" class="btn btn-sm btn-light">Home</a> -->
-                            <a href="/products/<%=foundProduct._id%>/edit" class="btn btn-sm btn-info">Edit</a>
-                            <a href="#" class="btn btn-sm btn-success">Add to cart</a>
-                            <a href="#" class="btn btn-sm btn-success">Buy Product</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <h1 class="display-5">Leave a review</h1>
-                    <form action="/products/<%=foundProduct._id%>/review" method="POST">
-                        <div class="mb-3">
-                            <fieldset class="starability-basic">
-                                <input type="radio" id="no-rate" class="input-no-rate" name="rating" value="0" checked aria-label="No rating." />
-                                <input type="radio" id="first-rate1" name="rating" value="1" />
-                                <label for="first-rate1" title="Terrible">1 star</label>
-                                <input type="radio" id="first-rate2" name="rating" value="2" />
-                                <label for="first-rate2" title="Not good">2 stars</label>
-                                <input type="radio" id="first-rate3" name="rating" value="3" />
-                                <label for="first-rate3" title="Average">3 stars</label>
-                                <input type="radio" id="first-rate4" name="rating" value="4" />
-                                <label for="first-rate4" title="Very good">4 stars</label>
-                                <input type="radio" id="first-rate5" name="rating" value="5" />
-                                <label for="first-rate5" title="Amazing">5 stars</label>
-                            </fieldset>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label" for="com">Comment </label>
-                            <textarea class="form-control" rows="3" name="comment" id="com">
-                        </textarea>
-                        </div>
-                        <button class="btn btn-sm btn-success">Add review</button>
-                    </form>
+    <div class="row g-5">
 
-                    <div class="my-3">
-                        <%for(let review of foundProduct.reviews){ %>
-                            <div class="card mt-3">
-                                <p class="card-title card-header">
-                                   <% if(review.createdAt){ %>
-                                        <%= review.createdAt.toDateString()  %> 
-                                 <%  } %>
-                                </p>
-                                <div class="starability-result" data-rating="<%= review.rating %>">Rating: <%=review.rating %> stars
-                                </div>
-                                <div class="card-body">
-                                    <p class="card-text">Comment: <%=review.comment %>
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Delete</a>
-                                </div>
-                            </div>
-                            <% } %>
-                    </div>
-                </div>
+        <!-- Product Image -->
+        <div class="col-lg-6">
 
+            <div class="product-image-card">
 
- 
+                <img src="<%= foundProduct.img %>" class="img-fluid" alt="<%= foundProduct.name %>">
+
             </div>
-        </body>
+
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-lg-6">
+
+            <h1 class="fw-bold mb-3">
+                <%= foundProduct.name %>
+            </h1>
+
+            <h2 class="text-dark fw-bold mb-4">
+                ₹<%= foundProduct.price %>
+            </h2>
+
+            <p class="text-muted fs-5 mb-5">
+                <%= foundProduct.desc %>
+            </p>
+
+            <div class="d-grid gap-3">
+
+                <% if(currentUser && currentUser.role == 'seller'){ %>
+
+                    <a href="/products/<%= foundProduct._id %>/edit"
+                       class="btn btn-outline-dark rounded-pill py-3">
+                        Edit Product
+                    </a>
+
+                <% } %>
+                <form method="POST" action="/user/<%= foundProduct._id %>/add" class="d-inline-block">
+                     <button class="btn btn-dark rounded-pill py-3">
+                    Add to Cart
+                </button>
+                </form>
+               
+
+                <a href="#" class="btn btn-success rounded-pill py-3">
+                    Buy Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Review Form -->
+    <div class="row">
+
+        <div class="col-lg-6">
+
+            <div class="review-card">
+
+                <h3 class="fw-bold mb-4">
+                    Write a Review
+                </h3>
+
+                <form action="/products/<%= foundProduct._id %>/review" method="POST">
+
+                    <fieldset class="starability-basic mb-4">
+
+                        <input type="radio" id="no-rate" class="input-no-rate" name="rating" value="0" checked>
+
+                        <input type="radio" id="first-rate1" name="rating" value="1">
+                        <label for="first-rate1">1 star</label>
+
+                        <input type="radio" id="first-rate2" name="rating" value="2">
+                        <label for="first-rate2">2 stars</label>
+
+                        <input type="radio" id="first-rate3" name="rating" value="3">
+                        <label for="first-rate3">3 stars</label>
+
+                        <input type="radio" id="first-rate4" name="rating" value="4">
+                        <label for="first-rate4">4 stars</label>
+
+                        <input type="radio" id="first-rate5" name="rating" value="5">
+                        <label for="first-rate5">5 stars</label>
+
+                    </fieldset>
+
+                    <textarea
+                        class="form-control custom-input mb-4"
+                        rows="5"
+                        name="comment"
+                        placeholder="Share your experience..."></textarea>
+
+                    <button class="btn btn-dark rounded-pill px-5">
+                        Submit Review
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Reviews -->
+        <div class="col-lg-6">
+
+            <h3 class="fw-bold mb-4">
+                Customer Reviews
+            </h3>
+
+            <% for(let review of foundProduct.reviews){ %>
+
+                <div class="review-box mb-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div class="starability-result"
+                             data-rating="<%= review.rating %>">
+                            Rated <%= review.rating %> stars
+                        </div>
+
+                        <% if(review.createdAt){ %>
+
+                            <small class="text-muted">
+                                <%= review.createdAt.toDateString() %>
+                            </small>
+
+                        <% } %>
+
+                    </div>
+
+                    <hr>
+
+                    <p class="mb-4">
+                        <%= review.comment %>
+                    </p>
+
+                    <a href="#" class="btn btn-outline-danger rounded-pill btn-sm">
+                        Delete
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+body{
+    background:#f5f7fb;
+}
+
+.product-image-card{
+    background:#fff;
+    border-radius:24px;
+    padding:40px;
+    box-shadow:0 15px 50px rgba(0,0,0,.08);
+}
+
+.product-image-card img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.review-card,
+.review-box{
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 35px rgba(0,0,0,.06);
+}
+
+.custom-input{
+    border-radius:14px;
+    border:1px solid #ddd;
+    padding:14px;
+}
+
+.custom-input:focus{
+    border-color:#111;
+    box-shadow:0 0 0 .2rem rgba(0,0,0,.08);
+}
+
+.btn{
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+hr{
+    opacity:.1;
+}
+
+</style>

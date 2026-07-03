@@ -1,31 +1,128 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
-      <a class="navbar-brand" href="#">Shopping App</a>
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="/products">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/product/new">New</a>
-        </li>
-        
-      </ul>
-      <div class="d-flex" role="search">
-        <% if(!currentUser){ %>
-        <a href="/login" class="nav-link mx-2">Login</a>
-        <% }else{ %>
-          <p class="mx-3"><%=currentUser.username%></p>
-        <a href="" class="nav-link mx-2">
-          <i class="fa-solid fa-cart-shopping"></i>
-          <sup> <span class="badge bg-danger">2</span></sup>
+<nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="/products">
+            🛍️ Shopping
         </a>
-        <a href="/logout" class="nav-link mx-3">Logout</a>
-        <% } %>
-      </div>
+
+        <button class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbar">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item mx-2">
+                    <a class="nav-link active" href="/products">
+                        Home
+                    </a>
+                </li>
+
+                <% if(currentUser && currentUser.role == 'seller'){ %>
+
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="/product/new">
+                        Add Product
+                    </a>
+                </li>
+
+                <% } %>
+
+            </ul>
+
+            <div class="d-flex align-items-center">
+
+                <% if(!currentUser){ %>
+
+                    <a href="/login" class="btn btn-dark rounded-pill px-4">
+                        Login
+                    </a>
+
+                <% } else { %>
+
+                    <span class="me-4 fw-semibold text-dark">
+                        👋 <%= currentUser.username %>
+                    </span>
+
+                    <a href="/user/cart" class="position-relative text-dark me-4 fs-5">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark">
+                            <%=currentUser.cart.length%>
+                        </span>
+
+                    </a>
+
+                    <a href="/logout"
+                        class="btn btn-outline-dark rounded-pill px-4">
+                        Logout
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
 </nav>
+
+<style>
+
+body{
+    background:#f6f7fb;
+}
+
+.custom-navbar{
+    background:white;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+    padding:15px 0;
+}
+
+.navbar-brand{
+    color:#111!important;
+    letter-spacing:.5px;
+}
+
+.nav-link{
+    color:#555!important;
+    font-weight:500;
+    transition:.3s;
+    position:relative;
+}
+
+.nav-link:hover{
+    color:#111!important;
+}
+
+.nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-4px;
+    width:0%;
+    height:2px;
+    background:#111;
+    transition:.3s;
+}
+
+.nav-link:hover::after{
+    width:100%;
+}
+
+.btn{
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+</style>

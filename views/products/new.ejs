@@ -1,80 +1,194 @@
 <% layout('layouts/boilerplate') %>
-    <%- include('../partials/navbar') %>
+<%- include('../partials/navbar') %>
 
-        <body>
-            <div class="row">
-                <div class="col-6 mx-auto">
-                    <form action="/products" method="POST" class="needs-validation" novalidate>
-                        <div class="mb-3">
-                            <label for="naam">Name:</label>
-                            <input type="text" class="form-control" name="name" id="naam"
-                                placeholder="Name of the product" required>
-                            <div class="valid-feedback">
-                                Looks good!
-                            </div>
-                            <div class="invalid-feedback">
-                                Please enter name.
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="img">Image:</label>
-                            <input type="text" class="form-control" name="img" id="img"
-                                placeholder="Image URL of the product" required>
-                                <div class="valid-feedback">
-                                Looks good!
-                            </div>
-                            <div class="invalid-feedback">
-                                Please enter valid URL.
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="price">Price:</label>
-                            <input type="number" class="form-control" name="price" id="price"
-                                placeholder="Price of the product" required>
-                                <div class="valid-feedback">
-                                Looks good!
-                            </div>
-                            <div class="invalid-feedback">
-                                Please enter price.
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="desc">Description:</label>
-                            <textarea name="desc" id="desc" rows="5"
-                                placeholder="Description of the product" required></textarea>
-                                <div class="valid-feedback">
-                                Looks good!
-                            </div>
-                            <div class="invalid-feedback">
-                                Please enter description.
-                            </div>
-                        </div>
-                        <button class="btn btn-sm btn-success" type="submit">Add product</button>
-                    </form>
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="form-card">
+
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">Add New Product</h2>
+                    <p class="text-muted">Fill in the details below.</p>
                 </div>
+
+                <form action="/products" method="POST" class="needs-validation" novalidate>
+
+                    <div class="mb-4">
+
+                        <label for="naam" class="form-label fw-semibold">
+                            Product Name
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control custom-input"
+                            id="naam"
+                            name="name"
+                          
+                            required>
+
+                        <div class="invalid-feedback">
+                            Please enter the product name.
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label for="img" class="form-label fw-semibold">
+                            Image URL
+                        </label>
+
+                        <input
+                            type="url"
+                            class="form-control custom-input"
+                            id="img"
+                            name="img"
+                           
+                            required>
+
+                        <div class="invalid-feedback">
+                            Please enter a valid image URL.
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label for="price" class="form-label fw-semibold">
+                            Price
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-white border-end-0">
+                                ₹
+                            </span>
+
+                            <input
+                                type="number"
+                                class="form-control custom-input border-start-0"
+                                id="price"
+                                name="price"
+                               
+                                required>
+
+                        </div>
+
+                        <div class="invalid-feedback">
+                            Please enter the price.
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label for="desc" class="form-label fw-semibold">
+                            Description
+                        </label>
+
+                        <textarea
+                            class="form-control custom-input"
+                            id="desc"
+                            name="desc"
+                            rows="5"
+                            placeholder="Write a short description..."
+                            required></textarea>
+
+                        <div class="invalid-feedback">
+                            Please enter a description.
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid">
+
+                        <button class="btn btn-dark rounded-pill py-3">
+                            Add Product
+                        </button>
+
+                    </div>
+
+                </form>
+
             </div>
-        </body>
 
-        <script>
-            // Example starter JavaScript for disabling form submissions if there are invalid fields
-            (() => {  // immediately invoked functional expression 
-                'use strict'
+        </div>
 
-                // Fetch all the forms we want to apply custom Bootstrap validation styles to
-                const forms = document.querySelectorAll('.needs-validation')
+    </div>
 
-                // Loop over them and prevent submission
-                Array.from(forms).forEach(form => {
-                    form.addEventListener('submit', event => {
-                        if (!form.checkValidity()) {
-                            event.preventDefault()
-                            event.stopPropagation()
-                        }
+</div>
 
-                        form.classList.add('was-validated')
-                    }, false)
-                })
-            })()
-        </script>
-        </html>
+<style>
 
+body{
+    background:#f5f7fb;
+}
+
+.form-card{
+    background:#fff;
+    padding:45px;
+    border-radius:24px;
+    box-shadow:0 20px 60px rgba(0,0,0,.08);
+}
+
+.custom-input{
+    border-radius:14px;
+    padding:12px 16px;
+    border:1px solid #ddd;
+    transition:.3s;
+}
+
+.custom-input:focus{
+    border-color:#111;
+    box-shadow:0 0 0 .2rem rgba(0,0,0,.08);
+}
+
+textarea.custom-input{
+    resize:none;
+}
+
+.btn-dark{
+    font-weight:600;
+    letter-spacing:.5px;
+    transition:.3s;
+}
+
+.btn-dark:hover{
+    transform:translateY(-2px);
+}
+
+.input-group-text{
+    border-radius:14px 0 0 14px;
+}
+
+.input-group .form-control{
+    border-radius:0 14px 14px 0;
+}
+
+</style>
+
+<script>
+(() => {
+    'use strict';
+
+    const forms = document.querySelectorAll('.needs-validation');
+
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            form.classList.add('was-validated');
+
+        }, false);
+    });
+
+})();
+</script>

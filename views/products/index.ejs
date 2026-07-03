@@ -2,29 +2,125 @@
 <%- include('../partials/navbar') %>
 <%- include('../partials/flash') %>
 
+<div class="container py-5">
 
-<body>
-    <div class="row">
-        
-            <% for(let item of products){ %>
-                <div class="col-lg-4 mt-3">
-                    <div class="card shadow mx-auto" style="width: 18rem;">
-                        <img src="<%=item.img%>" class="card-img-top" alt="nhi h image bhai">
-                        <div class="card-body">
-                            <h3 class="card-title"><%=item.name%></h3>
-                            <h5 class="card-title"><%=item.price%></h5>
-                            <p class="card-text"><%=item.desc%></p>
-                            <a href="/products/<%=item._id%>" class="btn btn-info">View product</a>
-                            <form class="d-inline-block" action="/products/<%=item._id%>?_method=DELETE" method="POST">
-                                <button class="btn btn-sm btn-danger">Delete</button>
-                            </form>
-                        </div>
-                    </div> 
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5">Products</h1>
+        <p class="text-secondary">Simple. Clean. Premium.</p>
+    </div>
+
+    <div class="row g-5">
+
+        <% for(let item of products){ %>
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="product-card">
+
+                <div class="image-box">
+                    <img src="<%= item.img %>" alt="<%= item.name %>">
                 </div>
-                 
-         <%   } %>
-        
+
+                <div class="p-4">
+
+                    <h4 class="fw-semibold mb-2">
+                        <%= item.name %>
+                    </h4>
+
+                    <h5 class="price mb-3">
+                        ₹<%= item.price %>
+                    </h5>
+
+                    <p class="text-muted mb-4">
+                        <%= item.desc %>
+                    </p>
+
+                    <div class="d-grid gap-2">
+
+                        <a href="/products/<%= item._id %>"
+                           class="btn btn-dark rounded-pill">
+                            View Product
+                        </a>
+
+                        <form action="/products/<%= item._id %>?_method=DELETE"
+                              method="POST">
+                            <button class="btn btn-outline-danger rounded-pill w-100">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <% } %>
 
     </div>
-</body>
-</html>
+
+</div>
+
+<style>
+
+body{
+    background:#f5f5f7;
+    font-family:Inter,sans-serif;
+}
+
+.product-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    transition:.35s;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+    height:100%;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+}
+
+.image-box{
+    height:270px;
+    background:#fafafa;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.image-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.product-card:hover img{
+    transform:scale(1.08);
+}
+
+.price{
+    color:#111;
+    font-weight:700;
+}
+
+.btn-dark{
+    padding:11px;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+.btn-outline-danger{
+    padding:11px;
+}
+
+.text-muted{
+    line-height:1.7;
+}
+
+</style>
