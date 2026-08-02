@@ -1,0 +1,49 @@
+<% layout('layouts/boilerplate') %>
+<%- include('../partials/navbar') %>
+
+<h2>Search Results for "<%= name %>"</h2>
+
+<% if(products.length === 0){ %>
+    <h3>No products found.</h3>
+<% } else { %>
+
+<div class="products-container">
+    <% products.forEach(product => { %>
+        <div class="card">
+            <img src="<%= product.img %>" alt="<%= product.name %>" width="200">
+
+            <h3><%= product.name %></h3>
+
+            <p>₹<%= product.price %></p>
+
+            <a href="/products/<%= product._id %>">
+                View Product
+            </a>
+        </div>
+    <% }) %>
+</div>
+
+<% } %>
+<style>
+
+    .products-container{
+        justify-content: center;
+        display:flex;
+        flex-wrap:wrap;
+        gap:20px;
+    }
+    
+    .card{
+        width:220px;
+        border:1px solid #ddd;
+        border-radius:10px;
+        padding:15px;
+        text-align:center;
+    }
+    
+    .card img{
+        width:100%;
+        height:200px;
+        object-fit:cover;
+    }
+</style>

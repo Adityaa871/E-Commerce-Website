@@ -37,6 +37,13 @@
             </ul>
 
             <div class="d-flex align-items-center">
+                <div class="search">
+
+                    <form action="/products/search" method="GET">
+                        <input type="text" name="search" placeholder="Search-Products">
+                        <button type="submit">Search</button>
+                    </form>
+                </div>
 
                 <% if(!currentUser){ %>
 
@@ -49,6 +56,10 @@
                     <span class="me-4 fw-semibold text-dark">
                         👋 <%= currentUser.username %>
                     </span>
+
+                    <a href="/user/wishlist" class="position-relative text-dark me-4 fs-5">
+                        <i class="fa-solid fa-heart"></i>
+                    </a>
 
                     <a href="/user/cart" class="position-relative text-dark me-4 fs-5">
 

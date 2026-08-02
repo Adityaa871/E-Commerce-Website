@@ -1,0 +1,67 @@
+<% layout('layouts/boilerplate') %>
+<%- include('../partials/navbar') %>
+
+<div class="wishlist-container">
+    <h2>Wishlist</h2>
+
+    <ul class="wishlist-list">
+        <% for(let item of user.wishlist){ %>
+            <li class="wishlist-item">
+                <div class="product-info">
+                    <h3><%= item.name %></h3>
+                    <p>Price: ₹<%= item.price %></p>
+                </div>
+
+                <img src="<%= item.img %>" alt="<%= item.name %>">
+            </li>
+        <% } %>
+    </ul>
+</div>
+
+<style>
+    .wishlist-container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .wishlist-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .wishlist-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .wishlist-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-info h3 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    .product-info p {
+        margin-top: 8px;
+        font-size: 17px;
+        color: #555;
+    }
+
+    .wishlist-item img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+</style>

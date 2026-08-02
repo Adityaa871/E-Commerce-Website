@@ -13,12 +13,13 @@ const userSchema = new mongoose.Schema({
     cart: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Product'
+    }],
+    wishlist: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Product'
     }]
 })
 
 userSchema.plugin(passportLocalMongoose);
-
-
-
 const User = mongoose.model('User', userSchema);
 module.exports = User;

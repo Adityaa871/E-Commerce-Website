@@ -6,8 +6,8 @@ const {isProductAuthor,isSeller, isLoggedIn, validateProduct} = require('../midd
 
 router.get('/products', isLoggedIn, async(req,res) =>{
     try{
-    const products = await Product.find();
-    res.render('products/index', {products}); 
+        const products = await Product.find();
+        res.render('products/index', {products}); 
     }catch(e){
         res.status(500).render('error', {err: e.message})
     } 
@@ -27,6 +27,13 @@ router.post('/products', validateProduct,isLoggedIn, isSeller,  async(req,res)=>
     res.redirect('/products');
 });
 
+router.get("/products/search", async(req,res)=>{
+    const {search} = req.query;
+    const products = await Product.find({
+        name: { $regex: search, $options: "i"}
+    });
+    res.render('products/search',{products, name:search});
+})
 // to get a particular product
 router.get('/products/:id',isLoggedIn, async(req,res)=>{
     let {id} = req.params;
@@ -66,6 +73,7 @@ router.delete('/products/:id',isLoggedIn, isProductAuthor, async(req, res)=>{
 
     res.redirect('/products');
 })
+
 
 
 module.exports = router;

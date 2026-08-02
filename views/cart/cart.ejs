@@ -1,11 +1,81 @@
 <% layout('layouts/boilerplate') %>
 <%- include('../partials/navbar') %>
-<body>
-   
-    <ul>
+
+<div class="cart-container">
+    <h2>My Cart</h2>
+    <% 
+        let total = 0;
+        for(let item of user.cart){
+            total += item.price;
+        }
+    %>
+
+    <ul class="cart-list">
         <% for(let item of user.cart){ %>
-            <li> <%=item.name %> --> <%=item.price %></li>
-     <%   } %>
-        </ul>
-</body>
-</html>
+            <li class="cart-item">
+                <div class="product-info">
+                    <h3><%= item.name %></h3>
+                    <p>Price: ₹<%= item.price %></p>
+                </div>
+
+                <img src="<%= item.img %>" alt="<%= item.name %>">
+                <form action="/user/<%=item._id%>/delete?_method=DELETE" method ="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        <% } %>
+    </ul>
+    <div class="cart-total">
+    <h3>Total: ₹<%= total %></h3>
+</div>
+</div>
+
+<style>
+    .cart-container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .cart-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .cart-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-info h3 {
+        margin: 0;
+        font-size: 22px;
+    }
+
+    .product-info p {
+        margin-top: 8px;
+        font-size: 17px;
+        color: #555;
+    }
+
+    .cart-item img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+
+</style>
